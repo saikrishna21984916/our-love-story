@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffedf3">
+<title>A question for you ❤️</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Georgia,serif;background:radial-gradient(circle at top,#fff8fb,#ffdce8 55%,#f8b8ce);color:#6e173b;display:grid;place-items:center;overflow-x:hidden}
+main{width:min(92vw,620px);padding:30px 22px;text-align:center}
+.panel{background:#ffffffc9;border:1px solid #fff;border-radius:28px;padding:32px 22px;box-shadow:0 18px 55px #a52b5830}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:0 0 14px} p{font-size:1.15rem;line-height:1.6}
+button{border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;font-weight:bold;cursor:pointer;box-shadow:0 7px 18px #8e28502b}
+#yes{background:#d52e70;color:white;margin:10px} #no{background:#fff;color:#9a3159;margin:10px;position:relative}
+#answer{display:none} .rose-wrap{height:280px;display:grid;place-items:center;position:relative;margin:12px auto}
+.rose{font-size:150px;filter:drop-shadow(0 12px 12px #a52b5830);animation:bloom 2.8s ease-in-out infinite alternate;transform-origin:50% 80%}
+@keyframes bloom{from{transform:scale(.82) rotate(-5deg)}to{transform:scale(1.08) rotate(5deg)}}
+.petals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+.petal{background:linear-gradient(145deg,#ff8ab4,#d92e70);color:white;border-radius:65% 35% 60% 40%;padding:12px 15px;min-width:90px;box-shadow:0 5px 14px #9f1d4d2b;animation:float 3s ease-in-out infinite alternate}
+.petal:nth-child(even){animation-delay:.7s}@keyframes float{to{transform:translateY(-7px) rotate(3deg)}}
+.small{font-size:.9rem;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" id="question">
+<div style="font-size:2rem">💗</div>
+<h1>My favourite person…</h1>
+<p>There is something I've been wanting to ask you.</p>
+<h1 style="font-size:clamp(1.8rem,6vw,2.8rem)">Will you marry me?</h1>
+<div>
+<button id="yes">YES ❤️</button>
+<button id="no">NO 🙈</button>
+</div>
+<p class="small">Choose carefully… my heart is waiting.</p>
+</section>
+<section class="panel" id="answer">
+<div style="font-size:2rem">💍✨</div>
+<h1>You just made me the happiest person!</h1>
+<p>My love for you has no language, no distance, and no end.</p>
+<div class="rose-wrap"><div class="rose">🌹</div></div>
+<div class="petals">
+<span class="petal">I love you</span><span class="petal">Te amo</span>
+<span class="petal">Je t’aime</span><span class="petal">Ich liebe dich</span>
+<span class="petal">Ti amo</span><span class="petal">愛してる</span>
+<span class="petal">사랑해</span><span class="petal">मैं तुमसे प्यार करता हूँ</span>
+<span class="petal">నేను నిన్ను ప్రేమిస్తున్నాను</span><span class="petal">నేను నిన్ను ప్రేమిస్తాను</span>
+<span class="petal">Я тебя люблю</span><span class="petal">أحبك</span>
+</div>
+<p>Every version means the same thing: I LOVE YOU. ❤️</p>
+</section>
+</main>
+<script>
+const yes=document.getElementById('yes'), no=document.getElementById('no');
+yes.addEventListener('click',()=>{document.getElementById('question').style.display='none';document.getElementById('answer').style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
+function dodge(){const area=document.getElementById('question').getBoundingClientRect();const maxX=Math.max(0,area.width-130),maxY=150;no.style.position='relative';no.style.left=(Math.random()*maxX-maxX/2)+'px';no.style.top=(Math.random()*maxY-maxY/2)+'px';}
+no.addEventListener('pointerenter',dodge);no.addEventListener('click',dodge);
+</script>
+</body>
+</html>
